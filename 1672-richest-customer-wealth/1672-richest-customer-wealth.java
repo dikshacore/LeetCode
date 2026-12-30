@@ -1,15 +1,17 @@
 class Solution {
     public int maximumWealth(int[][] accounts) {
-        int[] temp = new int[accounts.length];
+        int max = 0;
         for(int i = 0; i<accounts.length; i++){
             int sum = 0;
             for(int j = 0;j<accounts[i].length;j++){
-                sum = sum+accounts[i][j];
+                sum += accounts[i][j];
 
             }
-            temp[i]=sum;
+            if(sum>max){
+                max = sum;
+            }
         }
-        Arrays.sort(temp);
-        return temp[accounts.length-1];
+        
+        return max;
     }
 }
